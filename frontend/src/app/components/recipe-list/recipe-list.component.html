@@ -1,1 +1,10 @@
-<!-- TODO: recipe list -->
+<ul>
+  <li *ngFor="let recipe of recipes">
+    <a [routerLink]="['/recipe', recipe._id]">
+      {{ recipe.title || recipe.tiktokUrl }}
+    </a>
+    <span>[{{ recipe.status }}]</span>
+  </li>
+</ul>
+
+<p *ngIf="recipes.length === 0">No hay recetas aún.</p>

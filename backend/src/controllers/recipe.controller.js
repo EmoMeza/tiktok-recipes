@@ -8,15 +8,10 @@ exports.createRecipe = async (req, res, next) => {
         if (!url) {
             return res.status(400).json({ message: 'URL is required' });
         }
-        const recipe = new Recipe({ url });
-
-
-
-        // TODO(human): implementar este endpoint
-        // 1. Extraer `url` del body y validar que exista
-        // 2. Crear un documento Recipe en MongoDB con la url (status queda 'pending' por defecto)
-        // 3. Encolar el job en recipeQueue con: { recipeId: recipe._id, url }
-        // 4. Responder con status 202 y el recipe creado
+        const recipe = new Recipe({ tiktokUrl: url });
+        await recipe.save();
+        recipeQueue.add('process', { recipeId: recipe._id, url });
+        res.status(202).json(recipe);
     } catch (err) {
         next(err);
     }

@@ -1,1 +1,12 @@
-<!-- TODO: tiktok url input form -->
+<form (ngSubmit)="onSubmit()">
+  <input
+    [(ngModel)]="url"
+    name="url"
+    type="text"
+    placeholder="Pega el link del TikTok"
+    [disabled]="loading"
+  />
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Procesando...' : 'Extraer receta' }}
+  </button>
+</form>

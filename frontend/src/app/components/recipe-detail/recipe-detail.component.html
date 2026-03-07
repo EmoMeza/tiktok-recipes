@@ -1,1 +1,28 @@
-<!-- TODO: recipe detail view -->
+<div *ngIf="recipe">
+  <p *ngIf="recipe.status === 'pending' || recipe.status === 'processing'">
+    Procesando receta...
+  </p>
+
+  <div *ngIf="recipe.status === 'done'">
+    <h2>{{ recipe.title }}</h2>
+    <p>{{ recipe.description }}</p>
+    <p *ngIf="recipe.cookTime">Tiempo: {{ recipe.cookTime }}</p>
+    <p *ngIf="recipe.servings">Porciones: {{ recipe.servings }}</p>
+
+    <h3>Ingredientes</h3>
+    <ul>
+      <li *ngFor="let ing of recipe.ingredients">
+        {{ ing.quantity }} {{ ing.unit }} {{ ing.name }}
+      </li>
+    </ul>
+
+    <h3>Preparación</h3>
+    <ol>
+      <li *ngFor="let step of recipe.steps">{{ step }}</li>
+    </ol>
+  </div>
+
+  <p *ngIf="recipe.status === 'error'">
+    Error: {{ recipe.errorMessage }}
+  </p>
+</div>

@@ -1,7 +1,19 @@
-// TODO: define recipe interface
+export interface Ingredient {
+  name: string;
+  quantity: string;
+  unit: string;
+}
+
 export interface Recipe {
   _id: string;
   tiktokUrl: string;
   status: 'pending' | 'processing' | 'done' | 'error';
-  // fields to be defined when schema is ready
+  errorMessage?: string;
+  title?: string;
+  description?: string;
+  servings?: number;
+  cookTime?: string;
+  ingredients: Ingredient[];
+  steps: string[];
+  createdAt: string;
 }
