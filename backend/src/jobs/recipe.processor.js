@@ -15,13 +15,18 @@ const worker = new Worker('recipes', async (job) => {
   await Recipe.findByIdAndUpdate(recipeId, { status: 'processing' });
 
   try {
+    const description = execSync(`yt-dlp --print "%(description)s" "${url}"`)
+      .toString()
+      .trim();
+
     execSync(`yt-dlp -x --audio-format mp3 -o "${audioPath}" "${url}"`, { stdio: 'inherit' });
 
     const transcript = execSync(`python3 ${TRANSCRIBE_SCRIPT} "${audioPath}"`)
       .toString()
       .trim();
 
-    const recipeData = await extractRecipe(transcript);
+    const fullText = `${transcript}\n\nDescripción del video:\n${description}`;
+    const recipeData = await extractRecipe(fullText);
 
     await Recipe.findByIdAndUpdate(recipeId, {
       ...recipeData,
